@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('photo', '1000');
             $table->timestamps();
 
-            $table->foreign('product_detail_id')->references('id')->on('product_details')->onDelete('cascade');;
+            $table->foreign('product_detail_id')->references('id')->on('product_details')->onDelete('cascade');
         });
     }
 
