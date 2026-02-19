@@ -1,0 +1,406 @@
+@import "../partials";
+
+@import "_user_nav";
+
+@import "../basket_card";
+
+#profile {
+    padding: 40px 0 72px 0;
+    .profile {
+        margin: 0 -20px;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -10px;
+        .profile-left {
+            order: 1px solid #ddd;
+            padding: 0 10px;
+            width: calc(100% / 12) * 3;
+        }
+        .profile-right {
+            order: 2;
+            padding: 0 10px 0 30px;
+            width: calc(100% / 12) * 9;
+
+            .add-address {
+                .address-add-button {
+                    @extend %main-button-design;
+                    padding: 13px 40px !important;
+                    display: flex;
+                    align-items: center;
+                    min-width: 180px;
+                    svg {
+                        width: 15px;
+                        height: 15px;
+                        fill: white;
+                        @include transition;
+                    }
+                    .address-add-button-text {
+                        margin-left: 8px;
+                        width: max-content;
+                        font-size: $fs14;
+                    }
+
+                    &:hover {
+                        svg {
+                            fill: $bg-col-main-but;
+                        }
+                    }
+                }
+            }
+            .order-block {
+                .order-list {
+                    .order-list-item {
+                        box-shadow: 0 0 5px 1px #ccc;
+                        border-radius: 10px;
+                        .order-list-item-link {
+                            color: black;
+                            display: block;
+                            padding: 20px 25px;
+                        }
+                        .order-list-item-head {
+                            display: flex;
+                            align-items: center;
+                            .order-list-item-head-status {
+                                font-family: poppins-semibold;
+                                border: 1px solid black;
+                                padding: 3px 10px;
+                                border-radius: 25px;
+                                font-size: $fs14;
+                            }
+
+                            .pending {
+                                color: #f6c000;
+                                background-color: #fff8dd;
+                                border-color: #f6c000;
+                            }
+                            .onDelivery {
+                                color: #1b84ff;
+                                background-color: #e9f3ff;
+                                border-color: #1b84ff;
+                            }
+                            .delivered {
+                                color: #17c653;
+                                background-color: #dfffea;
+                                border-color: #17c653;
+                            }
+                            .order-list-item-head-date {
+                                margin-left: 10px;
+                                padding-left: 10px;
+                                border-left: 1px solid #ccc;
+                                font-family: poppins-regular;
+                                font-size: $fs14;
+                                line-height: 14px;
+                            }
+                        }
+
+                        .order-list-item-body {
+                            margin-top: 10px;
+                            .product-count {
+                                margin-top: 16px !important;
+                            }
+                            .order-list-item-body-id {
+                                font-family: poppins-semibold;
+                                font-size: $fs18;
+                            }
+
+                            .order-list-item-body-name {
+                                margin-top: 4px;
+                                font-family: poppins-medium;
+                                display: flex;
+
+                                .main {
+                                    @include lineLimit;
+                                    max-width: 60%;
+                                }
+
+                                .more {
+                                    margin-left: 10px;
+                                    @include lineLimit;
+                                    color: orange;
+                                }
+                            }
+
+                            .order-list-item-body-price {
+                                margin-top: 4px;
+                                font-family: poppins-bold;
+                                font-size: $fs18;
+                            }
+                        }
+                    }
+
+                    .order-list-item:not(:first-child) {
+                        margin-top: 20px;
+                    }
+
+                    .order-list-item-detail:not(:first-child) {
+                        border-top: 1px solid #ddd;
+                        margin-top: 15px;
+                        padding-top: 15px;
+                    }
+
+                    .product-count {
+                        margin-top: 10px;
+                    }
+                }
+
+                .totalPrice {
+                    font-size: $fs20;
+                    display: flex;
+                    justify-content: right;
+                    margin-top: 30px;
+                    padding-top: 25px;
+                    border-top: 1px solid #ddd;
+
+                    .totalPriceName {
+                        font-family: poppins-semibold;
+                    }
+
+                    .totalPriceCount {
+                        margin-left: 5px;
+                        font-family: poppins-regular;
+                    }
+                }
+            }
+        }
+    }
+}
+
+#add-new-modal {
+    @include transition;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 0;
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+
+    .add-new-modal {
+        display: block;
+        background-color: white;
+        border-radius: 12px;
+        width: 360px;
+        //  height: 200px;
+        padding: 20px 25px;
+
+        .add-new-modal-head {
+            font-family: poppins-semibold;
+            font-size: $fs17;
+        }
+
+        .add-new-modal-body {
+            margin-top: 15px;
+
+            .main-input-design {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .main-input-design:not(:first-child) {
+                margin-top: 12px;
+            }
+
+            .main-select-design {
+                font-family: poppins-regular;
+                font-size: $fs14 !important;
+                color: $bd-main-color;
+                margin-top: 12px;
+
+                //  select
+                .select2-container--open {
+                    .select2-selection--single {
+                        border-radius: 12px 12px 0 0 !important;
+                    }
+                }
+
+                .select2-container {
+                    width: 100% !important;
+
+                    .select2-selection--single {
+                        border: 1px solid $bd-main-color;
+                        border-radius: 12px;
+                        height: 36px;
+                        padding-left: 8px;
+                        color: $bd-or-color;
+
+                        .select2-selection__rendered {
+                            line-height: 36px;
+                        }
+
+                        .select2-selection__arrow {
+                            line-height: 36px !important;
+                            b {
+                                background-image: url(https://cdn4.iconfinder.com/data/icons/user-interface-174/32/UIF-76-512.png);
+                                //  background-color: transparent;
+                                background-size: contain;
+                                border: none !important;
+                                height: 20px !important;
+                                width: 20px !important;
+                                margin: auto !important;
+                                top: 50% !important;
+                                transform: translateY(-29%);
+                                left: auto !important;
+                                right: 7px;
+                                line-height: 36px !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .add-new-modal-form-foot {
+            display: flex;
+            margin: 0 -10px;
+            margin-top: 18px;
+            .add-new-modal-form-foot-item {
+                width: 50%;
+                padding: 0 10px;
+
+                .add-new-address-cancel {
+                    @extend %main-button-design3;
+                    width: 100%;
+                }
+                .add-new-address-submit {
+                    @extend %main-button-design2;
+                    width: 100%;
+                }
+            }
+        }
+    }
+}
+
+.active_popup {
+    visibility: visible !important;
+    opacity: 1px solid #ddd !important;
+    height: 100vh !important;
+
+    // .add-new-modal {
+    //   visibility: visible;
+    //   opacity:1px solid #ddd;
+    // }
+}
+
+// select 2
+.select2-dropdown {
+    border: 1px solid $bd-main-color;
+    font-family: poppins-regular;
+    font-size: $fs14 !important;
+    color: $bd-main-color;
+
+    .select2-search--dropdown {
+        display: none !important;
+    }
+
+    .select2-results__option {
+        padding-left: 8px;
+    }
+}
+
+.select2-container--default {
+    .select2-results__option--selectable {
+        color: black;
+    }
+    .select2-results__option--highlighted.select2-results__option--selectable {
+        background-color: black;
+        color: white;
+    }
+
+    .select2-results__option--selected {
+        color: $bg-col-main-but;
+        background-color: #ddd;
+    }
+
+    .select2-results__option {
+        padding-left: 15px !important;
+    }
+}
+
+@media only screen and (max-width: 1199.9px) {
+}
+
+@media only screen and (max-width: 919.9px) {
+}
+
+@media only screen and (max-width: 767.9px) {
+    #profile {
+        padding: 40px 0 72px 0;
+        .profile {
+            .profile-right {
+                .add-address {
+                    .address-add-button {
+                        padding: 11px 30px !important;
+                    }
+                }
+                .address-block {
+                    .address-list {
+                        margin-top: 25px;
+                        .address-list-item {
+                            display: block;
+                            .address-list-item-left {
+                                .address-list-item-name {
+                                    font-size: $fs16;
+                                }
+                                .address-list-item-name-address {
+                                    font-size: $fs14;
+                                }
+                                .address-list-item-phone {
+                                    font-size: $fs14;
+
+                                    svg {
+                                        margin-right: 8px;
+                                        width: 16px;
+                                    }
+                                }
+                            }
+
+                            .address-list-item-right {
+                                margin-top: 15px;
+                                display: flex;
+                                .address-list-edit {
+                                    min-width: 104px;
+                                    margin-right: 10px;
+                                    padding: 8px 10px;
+                                    @include transition;
+                                    svg {
+                                        width: 17px;
+                                        height: 17px;
+                                    }
+                                    .address-list-edit-name {
+                                        font-size: $fs14;
+                                    }
+                                }
+
+                                .address-list-delete {
+                                    margin-top: 0;
+                                    min-width: 104px;
+                                    padding: 8px 10px;
+
+                                    @include transition;
+                                    svg {
+                                        width: 17px;
+                                        height: 17px;
+                                    }
+                                    .address-list-delete-name {
+                                        font-size: $fs14;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 575.9px) {
+}
+
+@import "../media";

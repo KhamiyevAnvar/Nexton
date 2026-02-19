@@ -1,0 +1,145 @@
+@import "_partials";
+
+@import "_card";
+
+#login {
+    padding: 40px 0 72px 0;
+    .login {
+        max-width: 440px;
+        margin: 0 auto;
+        .login-head {
+            display: flex;
+            justify-content: center;
+            .login-head-name {
+                font-family: poppins-semibold;
+                font-size: $fs36;
+                color: $bg-col-main-but;
+            }
+        }
+
+        .login-body {
+            margin-top: 60px;
+            .login-body-form {
+                .login-form-item {
+                    .login-form-item-head {
+                        font-family: poppins-semibold;
+                        font-size: $fs16;
+                        color: $bg-col-main-but;
+                    }
+                    .main-input-design {
+                        margin-top: 8px;
+                    }
+
+                    .login-form-error {
+                        font-family: poppins-regular;
+                        margin-top: 5px;
+                        color: red;
+                        font-size: $fs14;
+                    }
+                }
+
+                .login-form-item:not(:first-child) {
+                    margin-top: 24px;
+                }
+
+                .login-form-button-block {
+                    margin-top: 24px;
+
+                    .login-form-submit {
+                        @extend %main-button-design;
+                        font-size: poppins-medium;
+                        font-size: $fs16;
+                        padding: 14px 32px;
+                        display: flex;
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            }
+
+            .login-body-or-text {
+                margin-top: 24px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .login-body-or-text-line {
+                    height: 1px;
+                    background-color: $bd-or-color;
+                    min-width: 41%;
+                }
+
+                .login-body-or-text-name {
+                    font-family: poppins-medium;
+                    font-size: $fs14;
+                    color: $col-nav;
+                    padding: 0 12px;
+                    width: max-content;
+                }
+            }
+
+            .login-body-bottom {
+                margin-top: 24px;
+                font-family: poppins-regular;
+                font-size: $fs16;
+                color: $col-nav;
+                text-align: center;
+                a {
+                    color: $bg-col-basket-count;
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1199.9px) {
+}
+
+@media only screen and (max-width: 919.9px) {
+}
+
+@media screen and (max-width: 767.9px) {
+    #login {
+        .login {
+            padding: 0 24px;
+            .login-head {
+                .login-head-name {
+                    font-size: $fs24;
+                }
+            }
+
+            .login-body {
+                margin-top: 40px;
+                .login-body-form {
+                    .login-form-item {
+                        .login-form-item-head {
+                            font-size: $fs14;
+                        }
+                    }
+
+                    .login-form-button-block {
+                        .login-form-submit {
+                            font-size: $fs14;
+                            padding: 10px 24px;
+                        }
+                    }
+                }
+
+                .login-body-or-text {
+                    .login-body-or-text-name {
+                        font-size: $fs12;
+                    }
+                }
+
+                .login-body-bottom {
+                    font-size: $fs14;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 575.9px) {
+}
+
+@import "_media";

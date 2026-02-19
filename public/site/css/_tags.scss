@@ -1,0 +1,16 @@
+.main-tag {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid $bd-main-color;
+  border-radius: 50px;
+  background-color: white;
+  .main-tag-icon {
+    margin-right: 4px;
+  }
+  .main-tag-text {
+    font-family: poppins-regular;
+    font-size: $fs12;
+    color: $col-nav;
+  }
+}

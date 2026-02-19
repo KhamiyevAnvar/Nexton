@@ -1,0 +1,440 @@
+@import "_partials";
+
+@import "_card";
+
+#about {
+    padding: 40px 0 72px 0;
+    .about {
+        .about-head {
+            width: 60%;
+            .about-head-name {
+                font-family: poppins-semibold;
+                font-size: $fs36;
+                color: $bg-col-main-but;
+            }
+            .about-head-content {
+                font-family: poppins-medium;
+                font-size: $fs16;
+                color: $col-nav;
+            }
+        }
+
+        .about-row1 {
+            margin-top: 64px;
+            display: flex;
+            align-items: center;
+            .about-row1-left {
+                width: 45%;
+                height: 500px;
+                .about-row1-left-img {
+                    border-radius: 16px;
+                    overflow: hidden;
+                    height: 100%;
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        @include transition;
+                    }
+
+                    &:hover {
+                        img {
+                            transform: scale(1.04);
+                        }
+                    }
+                }
+            }
+
+            .about-row1-right {
+                width: 55%;
+                padding-left: 120px;
+                .about-row1-right-head {
+                    font-family: poppins-semibold;
+                    font-size: $fs24;
+                    color: $bg-col-main-but;
+                }
+                .about-row1-right-content {
+                    margin-top: 8px;
+                    font-family: poppins-regular;
+                    font-size: $fs16;
+                    color: $col-nav;
+                }
+            }
+        }
+
+        .about-row2 {
+            margin-top: 72px;
+            display: flex;
+            align-items: center;
+
+            .about-row2-left {
+                width: 55%;
+                padding-right: 120px;
+                .about-row2-left-head {
+                    font-family: poppins-semibold;
+                    font-size: $fs24;
+                    color: $bg-col-main-but;
+                }
+                .about-row2-left-content {
+                    margin-top: 8px;
+                    font-family: poppins-regular;
+                    font-size: $fs16;
+                    color: $col-nav;
+                }
+            }
+
+            .about-row2-right {
+                width: 45%;
+                height: 500px;
+                .about-row2-right-img {
+                    border-radius: 16px;
+                    overflow: hidden;
+                    height: 100%;
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        @include transition;
+                    }
+
+                    &:hover {
+                        img {
+                            transform: scale(1.04);
+                        }
+                    }
+                }
+            }
+        }
+
+        .about-contact {
+            margin-top: 72px;
+            .about-contact-head {
+                font-family: poppins-semibold;
+                font-size: $fs24;
+                color: $bg-col-main-but;
+            }
+
+            .about-contact-body {
+                margin-top: 40px;
+                display: flex;
+                .about-contact-body-left {
+                    width: 55%;
+                    .about-contact-body-left-list {
+                        padding: 0;
+                        .about-contact-body-left-list-item {
+                            .about-contact-body-left-list-item-name {
+                                font-family: poppins-semibold;
+                                font-size: $fs18;
+                                color: $bg-col-main-but;
+                            }
+                            .about-contact-body-left-list-item-content {
+                                font-family: poppins-regular;
+                                font-size: $fs16;
+                                color: $col-nav;
+                                margin-top: 8px;
+                                a {
+                                    color: $col-nav;
+                                }
+                            }
+                            .about-contact-body-left-list-item-social-list {
+                                display: flex;
+                                margin-top: 8px;
+                                padding: 0;
+                                li:not(:last-child) {
+                                    margin-right: 10px;
+                                }
+                            }
+                        }
+
+                        .about-contact-body-left-list-item:not(:first-child) {
+                            margin-top: 32px;
+                        }
+                    }
+                }
+                .about-contact-body-line {
+                    display: none;
+                }
+                .about-contact-body-right {
+                    width: 45%;
+                    .contact-form {
+                        .contact-form-item {
+                            .contact-form-item-head {
+                                font-family: poppins-semibold;
+                                font-size: $fs16;
+                                color: $bg-col-main-but;
+                            }
+                            .main-input-design {
+                                margin-top: 8px;
+                                input {
+                                    &::placeholder {
+                                        color: transparent;
+                                    }
+                                }
+
+                                textarea {
+                                    &::placeholder {
+                                        color: transparent;
+                                    }
+                                }
+                            }
+                        }
+
+                        .contact-form-item:not(:first-child) {
+                            margin-top: 24px;
+                        }
+
+                        .contact-form-button-block {
+                            margin-top: 24px;
+                            .contact-form-submit {
+                                @extend %main-button-design;
+                                padding: 14px 32px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1199.9px) {
+    #about {
+        .about {
+            .about-row1 {
+                .about-row1-left {
+                    height: 380px;
+                }
+            }
+
+            .about-row2 {
+                .about-row2-right {
+                    height: 380px;
+                }
+            }
+
+            .about-contact {
+                margin-top: 72px;
+                .about-contact-head {
+                    font-family: poppins-semibold;
+                    font-size: $fs24;
+                    color: $bg-col-main-but;
+                }
+
+                .about-contact-body {
+                    margin-top: 40px;
+                    display: flex;
+                    .about-contact-body-left {
+                        width: 55%;
+                        .about-contact-body-left-list {
+                            .about-contact-body-left-list-item {
+                                .about-contact-body-left-list-item-name {
+                                    font-family: poppins-semibold;
+                                    font-size: $fs18;
+                                    color: $bg-col-main-but;
+                                }
+                                .about-contact-body-left-list-item-content {
+                                    font-family: poppins-regular;
+                                    font-size: $fs16;
+                                    color: $col-nav;
+                                    margin-top: 8px;
+                                    a {
+                                        color: $col-nav;
+                                    }
+                                }
+                                .about-contact-body-left-list-item-social-list {
+                                    display: flex;
+                                    margin-top: 8px;
+                                    li:not(:last-child) {
+                                        margin-right: 10px;
+                                    }
+                                }
+                            }
+
+                            .about-contact-body-left-list-item:not(
+                                    :first-child
+                                ) {
+                                margin-top: 32px;
+                            }
+                        }
+                    }
+                    .about-contact-body-right {
+                        width: 45%;
+                        .contact-form {
+                            .contact-form-item {
+                                .contact-form-item-head {
+                                    font-family: poppins-semibold;
+                                    font-size: $fs16;
+                                    color: $bg-col-main-but;
+                                }
+                                .main-input-design {
+                                    margin-top: 8px;
+                                }
+                            }
+
+                            .contact-form-item:not(:first-child) {
+                                margin-top: 24px;
+                            }
+
+                            .contact-form-button-block {
+                                margin-top: 24px;
+                                .contact-form-submit {
+                                    @extend %main-button-design;
+                                    padding: 14px 32px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 919.9px) {
+}
+
+@media screen and (max-width: 767.9px) {
+    #about {
+        .about {
+            padding: 0 12px;
+            .about-head {
+                width: 100%;
+                .about-head-name {
+                    font-size: $fs24;
+                }
+                .about-head-content {
+                    font-size: $fs14;
+                }
+            }
+
+            .about-row1 {
+                margin-top: 0;
+                padding: 72px 0 52px 0;
+                flex-wrap: wrap;
+                .about-row1-left {
+                    width: 100%;
+                    height: 280px;
+                }
+
+                .about-row1-right {
+                    margin-top: 32px;
+                    width: 100%;
+                    padding-left: 0;
+                    .about-row1-right-head {
+                        font-size: $fs20;
+                    }
+                    .about-row1-right-content {
+                        font-size: $fs14;
+                        color: $col-nav;
+                    }
+                }
+            }
+
+            .about-row2 {
+                margin-top: 0;
+                padding: 52px 0 52px 0;
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                .about-row2-left {
+                    margin-top: 32px;
+                    order: 2;
+                    width: 100%;
+                    padding-right: 0;
+                    .about-row2-left-head {
+                        font-size: $fs20;
+                    }
+                    .about-row2-left-content {
+                        font-size: $fs14;
+                    }
+                }
+
+                .about-row2-right {
+                    order: 1;
+                    width: 100%;
+                    height: 280px;
+                }
+            }
+
+            .about-contact {
+                margin-top: 0;
+                padding: 52px 0 0 0;
+                .about-contact-head {
+                    font-size: $fs20;
+                }
+
+                .about-contact-body {
+                    margin-top: 32px;
+                    flex-wrap: wrap;
+                    .about-contact-body-left {
+                        width: 100%;
+                        margin-bottom: 40px;
+                        .about-contact-body-left-list {
+                            .about-contact-body-left-list-item {
+                                .about-contact-body-left-list-item-name {
+                                    font-size: $fs16;
+                                }
+                                .about-contact-body-left-list-item-content {
+                                    font-size: $fs14;
+                                }
+                            }
+                            .about-contact-body-left-list-item-socials {
+                                display: none;
+                            }
+                        }
+                    }
+
+                    .about-contact-body-line {
+                        display: flex;
+                        width: 100%;
+                        height: 1px;
+                        background-color: $bd-main-color;
+                    }
+
+                    .about-contact-body-right {
+                        margin-top: 40px;
+                        width: 100%;
+                        .contact-form {
+                            .contact-form-item {
+                                .contact-form-item-head {
+                                    font-size: $fs14;
+                                }
+                                .main-input-design {
+                                    input {
+                                        font-family: poppins-regular;
+                                        &::placeholder {
+                                            /* WebKit browsers */
+                                            color: $col-nav;
+                                        }
+                                    }
+
+                                    textarea {
+                                        font-family: poppins-regular;
+                                        &::placeholder {
+                                            /* WebKit browsers */
+                                            color: $col-nav;
+                                        }
+                                    }
+                                }
+                            }
+
+                            .contact-form-button-block {
+                                width: 100%;
+                                .contact-form-submit {
+                                    width: 100%;
+                                    display: flex;
+                                    justify-content: center;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 575.9px) {
+}
+
+@import "_media";

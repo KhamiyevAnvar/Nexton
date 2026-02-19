@@ -1,0 +1,315 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(../font/poppins/Poppins-Regular.ttf),
+        url(../../font/poppins/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-medium;
+    src: url(../font/poppins/Poppins-Medium.ttf),
+        url(../../font/poppins/Poppins-Medium.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(../font/poppins/Poppins-SemiBold.ttf),
+        url(../../font/poppins/Poppins-SemiBold.ttf);
+}
+
+@font-face {
+    font-family: poppins-bold;
+    src: url(../font/poppins/Poppins-Bold.ttf),
+        url(../../font/poppins/Poppins-Bold.ttf);
+}
+
+// font-size
+$fs12: 11px;
+$fs12: 12px;
+$fs14: 14px;
+$fs15: 15px;
+$fs16: 16px;
+$fs17: 17px;
+$fs18: 18px;
+$fs20: 20px;
+$fs22: 22px;
+$fs24: 24px;
+$fs30: 30px;
+$fs36: 36px;
+$fs64: 64px;
+
+// margin
+$nmt-24: 24px;
+$nmt-40: 40px;
+$nmt-88: 88px;
+
+// pading
+$npy-52: 52px;
+$npy-84: 84px;
+$npy-88: 88px;
+$npy-110: 110px;
+
+// line height
+$lh38: 38px;
+$lh40: 40px;
+$lh72: 72px;
+
+// color
+$col-nav: #4b5563;
+
+$bg-col-search: #f8f8f8;
+$bg-col-basket-count: #0ea5e9;
+$bg-col-main-but: #111827;
+$bg-col-banner: #f5f5f5;
+
+$bd-main-color: #e5e7eb;
+$bd-main-checkbox-color: #94a3b8;
+$bd-or-color: #f3f4f6;
+
+$delete-col: #e47a69;
+$delete-bg-col: #fbf2f0;
+
+@mixin list-reset {
+    list-style: none;
+    display: flex;
+    padding: 0;
+}
+
+.list-reset {
+    list-style: none;
+    display: flex;
+    padding: 0;
+}
+
+@mixin transition($min: 0.4s) {
+    transition: all ease $min;
+}
+
+@mixin lineLimit($limit: 1) {
+    -webkit-line-clamp: $limit;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+}
+
+%main-button-design {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $bg-col-main-but;
+    color: white;
+    border-radius: 50px;
+    font-family: poppins-medium;
+    text-decoration: none;
+    padding: 10px 10px;
+    box-shadow: 0 20px 25px 5px #e6e6e6;
+    box-shadow: 0 8px 10px 5px #e6e6e6;
+    min-width: 100px;
+    @include transition;
+
+    svg {
+        @include transition;
+        path {
+            @include transition;
+        }
+    }
+
+    &:hover {
+        color: $bg-col-main-but;
+        background-color: white;
+        transform: scale(1.04);
+        cursor: pointer;
+        svg {
+            path {
+                stroke: $bg-col-main-but;
+            }
+        }
+    }
+}
+
+%main-button-design2 {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $bg-col-main-but;
+    color: white;
+    border-radius: 12px;
+    font-family: poppins-medium;
+    text-decoration: none;
+    padding: 10px 10px;
+    box-shadow: 0 15px 20px 4px #e6e6e6;
+    box-shadow: 0 6px 8px 4px #e6e6e6;
+    min-width: 100px;
+    @include transition;
+
+    svg {
+        @include transition;
+        path {
+            @include transition;
+        }
+    }
+
+    &:hover {
+        color: $bg-col-main-but;
+        background-color: white;
+        transform: scale(1.02);
+        cursor: pointer;
+        svg {
+            path {
+                stroke: $bg-col-main-but;
+            }
+        }
+    }
+}
+
+%main-button-design3 {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f6f6f6;
+    color: $bg-col-main-but;
+    border-radius: 12px;
+    font-family: poppins-medium;
+    text-decoration: none;
+    padding: 10px 10px;
+    box-shadow: 0 15px 20px 4px #e6e6e6;
+    box-shadow: 0 6px 8px 4px #e6e6e6;
+    min-width: 100px;
+    @include transition;
+
+    svg {
+        @include transition;
+        path {
+            @include transition;
+        }
+    }
+
+    &:hover {
+        color: white;
+        background-color: $bg-col-main-but;
+        transform: scale(1.02);
+        cursor: pointer;
+        svg {
+            path {
+                stroke: $bg-col-main-but;
+            }
+        }
+    }
+}
+
+// %main-select-design {
+//   font-family: poppins-regular !important;
+//   font-size: $fs14 !important;
+//   color: $bd-main-color;
+
+//   .select2-container--open {
+//     .select2-selection--single {
+//       border-radius: 12px 12px 0 0 !important;
+//     }
+//   }
+
+//   .select2-container {
+//     width: 100% !important;
+
+//     .select2-search {
+//       display: none;
+//     }
+//     .select2-selection--single {
+//       border: 1px solid $bd-main-color;
+//       border-radius: 12px;
+//       height: 36px;
+//       padding-left: 8px;
+//       color: $bd-or-color;
+
+//       .select2-selection__rendered {
+//         line-height: 36px;
+//       }
+
+//       .select2-selection__arrow {
+//         line-height: 36px !important;
+//         b {
+//           background-image: url(https://cdn4.iconfinder.com/data/icons/user-interface-174/32/UIF-76-512.png);
+//           //  background-color: transparent;
+//           background-size: contain;
+//           border: none !important;
+//           height: 20px !important;
+//           width: 20px !important;
+//           margin: auto !important;
+//           top: 50% !important;
+//           transform: translateY(-29%);
+//           left: auto !important;
+//           right: 7px;
+//           line-height: 36px !important;
+//         }
+//       }
+//     }
+//   }
+
+//   .select2-dropdown {
+//     border: 1px solid $bd-main-color;
+
+//     .select2-results__option {
+//       padding-left: 8px;
+//     }
+//   }
+
+//   .select2-container--default {
+//     .select2-results__option--selectable {
+//       color: black;
+//     }
+//     .select2-results__option--highlighted.select2-results__option--selectable {
+//       background-color: black;
+//       color: white;
+//     }
+
+//     .select2-results__option--selected {
+//       color: $bg-col-main-but;
+//       background-color: #ddd;
+//     }
+
+//     .select2-results__option {
+//       padding-left: 15px !important;
+//     }
+//   }
+// }
+
+.main-input-design {
+    padding: 14px 16px;
+    border: 1px solid $bd-main-color;
+    border-radius: 12px;
+    font-size: $fs14;
+    @include transition();
+    input {
+        border: none;
+        outline: none;
+        background: none;
+        width: 100%;
+
+        &::-webkit-outer-spin-button,
+        &::-webkit-inner-spin-button {
+            appearance: none;
+        }
+
+        // &:focus-within main-input-design {
+        //   border: 1px solid $bg-col-basket-count;
+        // }
+    }
+
+    &:focus-within {
+        border: 1px solid $bg-col-basket-count;
+    }
+
+    textarea {
+        border: none;
+        outline: none;
+        background: none;
+        width: 100%;
+        resize: none;
+        // height: 16px;
+    }
+}

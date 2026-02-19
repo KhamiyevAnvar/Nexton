@@ -1,0 +1,150 @@
+@import "../partials";
+
+@import "_user_nav";
+
+#profile {
+    padding: 40px 0 72px 0;
+    .profile {
+        margin: 0 -20px;
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -10px;
+        .profile-left {
+            order: 1;
+            padding: 0 10px;
+            width: calc(100% / 12) * 3;
+        }
+        .profile-right {
+            order: 2;
+            padding: 0 10px 0 30px;
+            width: calc(100% / 12) * 9;
+
+            .profile-right-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 10px;
+                .profile-right-head-img {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 70px;
+                    height: 70px;
+                    border-radius: 50%;
+                    position: relative;
+                    box-shadow: 0 0 7px rgba(0, 0, 0, 0.4);
+                    position: relative;
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        border-radius: 50%;
+                        object-fit: cover;
+                    }
+                    .profile-right-head-img-guest {
+                        width: 84%;
+                        height: 84%;
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        z-index: -1;
+                    }
+
+                    .profile-right-head-img-pos {
+                        position: absolute;
+                        z-index: 10;
+                        bottom: 0;
+                        right: 0;
+                        background-color: black;
+                        width: 20px;
+                        height: 20px;
+                        border-radius: 4px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        svg {
+                            width: 10px;
+                            height: 10px;
+                            fill: white;
+                        }
+                    }
+
+                    #editProfileImg {
+                        display: none;
+                    }
+                }
+
+                .profile-right-head-img:hover {
+                    cursor: pointer;
+                }
+
+                .profile-edit-button {
+                    @extend %main-button-design;
+                    padding: 13px 22px !important;
+                    display: flex;
+                    align-items: center;
+                    svg {
+                        width: 15px;
+                        height: 15px;
+                        fill: white;
+                        @include transition;
+                    }
+                    .profile-edit-button-text {
+                        margin-left: 8px;
+                        width: max-content;
+                        font-size: $fs14;
+                    }
+
+                    &:hover {
+                        svg {
+                            fill: $bg-col-main-but;
+                        }
+                    }
+                }
+            }
+
+            .profile-right-bottom {
+                .profile-right-row {
+                    display: flex;
+                    margin-top: 24px;
+
+                    .profile-right-row-50 {
+                        width: 50%;
+                        padding: 0 10px;
+
+                        .main-input-design {
+                            width: 100%;
+                        }
+
+                        .main-input-error {
+                            border-color: red;
+                        }
+                    }
+
+                    .profile-right-row-100 {
+                        width: 100%;
+                        padding: 0 10px;
+
+                        .main-input-design {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1199.9px) {
+}
+
+@media only screen and (max-width: 919.9px) {
+}
+
+@media screen and (max-width: 767.9px) {
+}
+
+@media screen and (max-width: 575.9px) {
+}
+
+@import "../media";

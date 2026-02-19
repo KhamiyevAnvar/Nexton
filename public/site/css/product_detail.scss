@@ -1,0 +1,1021 @@
+@import "_partials";
+
+@import "_product_count";
+
+@import "_tags";
+
+#n-details {
+    padding: 52px 0 72px 0;
+    .n-details {
+        .n-details-box {
+            display: flex;
+            margin: 0 -16px;
+            position: relative;
+            .n-details-box-left {
+                width: calc(100% / 12) * 7;
+                padding: 0 16px;
+                .products-box {
+                    display: flex;
+                    margin: 0 -12px;
+                    flex-wrap: wrap;
+
+                    .products-box-left {
+                        width: calc(100% / 12) * 3;
+                        // width: 100%;
+                        padding: 0 10px;
+                        // height: 600px;
+                        .products-carousel {
+                            overflow: hidden;
+                            height: 600px;
+                            margin: -10px 0;
+                            display: flex;
+                            .products-carousel-item {
+                                padding: 10px 0;
+                                height: 150px;
+                                a {
+                                    display: flex;
+                                    height: 100%;
+                                    border-radius: 16px;
+                                    overflow: hidden;
+
+                                    img {
+                                        height: 100%;
+                                        width: 100%;
+                                        object-fit: contain;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .products-box-right {
+                        width: calc(100% / 12) * 9;
+                        height: 580px;
+                        // width: 100%;
+                        padding: 0 10px;
+
+                        .products-box-main {
+                            border-radius: 16px;
+                            overflow: hidden;
+                            height: 100%;
+                            position: relative;
+                            .products-box-main-img {
+                                display: flex;
+                                width: 100%;
+                                height: 100%;
+                                img {
+                                    width: auto;
+                                    height: 100%;
+                                    object-fit: contain;
+                                    margin: 0 auto;
+                                }
+                            }
+
+                            .products-box-main-pos {
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                z-index: 2;
+                                width: 100%;
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                padding: 10px 15px 0 15px;
+                                // .products-box-main-pos-left {
+                                //   // .main-tag {
+
+                                //   // }
+
+                                // }
+
+                                .products-box-main-pos-right {
+                                    .basket-card {
+                                        width: 36px;
+                                        height: 36px;
+                                        border-radius: 50%;
+                                        background-color: #fff;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
+                                        @include transition;
+
+                                        svg {
+                                            path {
+                                                @include transition;
+                                            }
+                                        }
+
+                                        &:hover {
+                                            cursor: pointer;
+                                            background-color: $bg-col-basket-count;
+                                            svg {
+                                                path {
+                                                    fill: white;
+                                                }
+                                            }
+
+                                            &:active {
+                                                transform: scale(1.05);
+                                                box-shadow: 0 0 2px $col-nav;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .product-carousel-mobile {
+                    // margin: -10px 0;
+                    // width: 400px;
+
+                    .products-carousel-item {
+                        width: 100%;
+                        height: 200px;
+                        border-radius: 16px;
+
+                        a {
+                            display: flex;
+
+                            height: 100%;
+                            width: 100%;
+                            img {
+                                height: 100%;
+                                width: 100%;
+                                object-fit: cover;
+                            }
+                        }
+                    }
+                }
+
+                .n-details-mobile-product-info {
+                    margin-top: 40px;
+                    display: none;
+                    .n-details-mobile-product-info-name {
+                        font-family: poppins-semibold;
+                        font-size: $fs30;
+                        color: $bg-col-main-but;
+                    }
+
+                    .n-details-mobile-product-info-price {
+                        margin-top: 8px;
+                        .n-details-mobile-product-info-price-now {
+                            font-family: poppins-semibold;
+                            font-size: $fs30;
+                            color: $bg-col-main-but;
+                        }
+                        .n-details-mobile-product-info-price-discount {
+                            font-family: poppins-medium;
+                            font-size: $fs16;
+                            color: $col-nav;
+                            text-decoration: line-through;
+                        }
+                    }
+
+                    .n-details-mobile-product-info-reyting {
+                        display: flex;
+                        align-items: center;
+                        margin-top: 24px;
+
+                        .n-details-sticky-review-reyting {
+                            font-family: poppins-regular;
+                            font-style: $fs16;
+                            color: $col-nav;
+                            margin-left: 3px;
+                        }
+                    }
+
+                    .n-details-mobile-product-info-sizes {
+                        margin-top: 32px;
+                        .n-details-mobile-product-info-sizes-name {
+                            font-family: poppins-semibold;
+                            font-size: $fs16;
+                            color: $bg-col-main-but;
+                        }
+                        .n-details-mobile-product-info-list {
+                            margin-top: 12px;
+                            display: none;
+                            flex-wrap: wrap;
+                            //   li:not(:last-child) {
+                            //     margin-bottom: 16px;
+                            //   }
+
+                            li {
+                                label:hover {
+                                    cursor: pointer;
+                                }
+                            }
+
+                            li:not(:last-child) {
+                                margin-right: 12px;
+                            }
+
+                            .checkbox {
+                                display: flex;
+                                align-items: center;
+
+                                input {
+                                    display: none;
+                                }
+
+                                .size-checkbox:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 1px solid $bg-col-basket-count;
+                                        @include transition;
+                                    }
+
+                                    .checkbox__mark_deactive {
+                                        background-color: transparent;
+                                        color: $bd-main-checkbox-color !important;
+                                        border: 1px solid red !important;
+                                        @include transition;
+
+                                        pointer-events: none;
+                                    }
+                                }
+
+                                .size-checkbox-mob:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 1px solid $bg-col-basket-count;
+                                        @include transition;
+                                        //   .checkbox-name {
+                                        //     opacity: 1;
+                                        //     -webkit-transform: translate(-50%, -50%) scale(1);
+                                        //     -ms-transform: translate(-50%, -50%) scale(1);
+                                        //     transform: translate(-50%, -50%) scale(1);
+                                        //   }
+                                    }
+
+                                    .checkbox__mark_deactive {
+                                        background-color: transparent;
+                                        color: $bd-main-checkbox-color !important;
+                                        border: 1px solid red !important;
+                                        @include transition;
+
+                                        pointer-events: none;
+                                    }
+                                }
+
+                                .checkbox__mark {
+                                    display: inline-flex;
+                                    justify-content: center;
+                                    align-self: center;
+                                    text-transform: uppercase;
+                                    position: relative;
+                                    width: 72px;
+                                    height: 44px;
+                                    padding: 10px 0;
+                                    border: 1px solid $bd-main-checkbox-color;
+                                    border-radius: 12px;
+
+                                    font-family: poppins-semibold;
+                                    font-size: $fs16;
+                                    color: $col-nav;
+                                }
+
+                                .checkbox__mark_deactive {
+                                    color: $bd-main-checkbox-color;
+                                    pointer-events: none;
+                                }
+                            }
+                        }
+                    }
+
+                    .n-details-mobile-colors {
+                        margin-top: 24px;
+                        .n-details-mobile-colors-name {
+                            font-family: poppins-semibold;
+                            font-size: $fs16;
+                            color: $bg-col-main-but;
+                        }
+
+                        .n-details-mobile-colors-list {
+                            padding: 0;
+                            margin-top: 12px;
+                            display: flex;
+                            flex-wrap: wrap;
+
+                            li:not(:last-child) {
+                                margin-right: 16px;
+                            }
+
+                            li {
+                                label:hover {
+                                    cursor: pointer;
+                                }
+                            }
+
+                            .checkbox {
+                                display: flex;
+                                align-items: center;
+
+                                input {
+                                    display: none;
+                                }
+
+                                .color-checkbox:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 2px solid rgba(0, 0, 0, 1);
+                                        @include transition;
+                                        position: relative;
+
+                                        .checkbox__mark_pos {
+                                            position: absolute;
+                                            top: 50%;
+                                            left: 50%;
+                                            transform: translate(-50%, -50%);
+                                            display: flex;
+                                            width: 25px;
+                                            height: 25px;
+                                            border-radius: 50%;
+                                            border: 2px solid white;
+                                            background-color: transparent;
+                                        }
+                                    }
+                                }
+
+                                .color-checkbox-mob:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 2px solid rgba(0, 0, 0, 1);
+                                        @include transition;
+                                        position: relative;
+
+                                        .checkbox__mark_pos {
+                                            position: absolute;
+                                            top: 50%;
+                                            left: 50%;
+                                            transform: translate(-50%, -50%);
+                                            display: flex;
+                                            width: 25px;
+                                            height: 25px;
+                                            border-radius: 50%;
+                                            border: 2px solid white;
+                                            background-color: transparent;
+                                        }
+                                    }
+                                }
+
+                                .checkbox__mark {
+                                    display: inline-flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    text-transform: uppercase;
+                                    position: relative;
+                                    min-width: 28px;
+                                    height: 28px;
+                                    border-radius: 50%;
+                                    border: 2px solid transparent;
+                                    background-color: transparent;
+                                    font-family: poppins-medium;
+                                    font-size: $fs14;
+                                    color: $col-nav;
+                                }
+
+                                .checkbox__mark_deactive {
+                                    color: $bd-main-checkbox-color;
+                                    border: 1px solid $bd-main-checkbox-color;
+                                    pointer-events: none;
+                                }
+                            }
+                        }
+                    }
+
+                    .n-details-mobile-product-info-quantity {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-top: 32px;
+
+                        .n-details-sticky-quantity-right {
+                            .product-addcart-button-mob {
+                                @extend %main-button-design;
+                                padding: 14px 32px;
+                                text-decoration: none;
+                                @include transition;
+                                svg {
+                                    margin-right: 6px;
+                                    @include transition;
+                                    path {
+                                        @include transition;
+                                    }
+                                }
+                            }
+
+                            .product-addcart-button-mob:hover {
+                                svg {
+                                    path {
+                                        fill: $bg-col-main-but;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .products-info-box {
+                    margin-top: 52px;
+                    padding-top: 52px;
+                    border-top: 1px solid $bd-main-color;
+                    .products-info-box-description {
+                        .products-info-box-description-head {
+                            font-family: poppins-semibold;
+                            font-size: $fs36;
+                            color: $bg-col-main-but;
+                        }
+                        .products-info-box-description-head2 {
+                            display: none;
+                        }
+                        .products-info-box-description-content {
+                            margin-top: 4px;
+                            font-family: poppins-regular;
+                            font-size: $fs16;
+                            color: $col-nav;
+                        }
+                    }
+
+                    .products-info-box-fabric {
+                        margin-top: 60px;
+                        .products-info-box-fabric-head {
+                            font-family: poppins-semibold;
+                            font-size: $fs24;
+                            color: $bg-col-main-but;
+                        }
+                        .products-info-box-fabric-content {
+                            margin-top: 4px;
+                            font-family: poppins-regular;
+                            font-size: $fs16;
+                            color: $col-nav;
+                        }
+                    }
+
+                    .products-info-box-sales {
+                        margin-top: 60px;
+                        .products-info-box-sales-head {
+                            font-family: poppins-semibold;
+                            font-size: $fs24;
+                            color: $bg-col-main-but;
+                        }
+                        .products-info-box-sales-content {
+                            margin-top: 4px;
+                            font-family: poppins-regular;
+                            font-size: $fs16;
+                            color: $col-nav;
+                        }
+                    }
+
+                    .products-info-box-keywords {
+                        margin-top: 60px;
+                        .products-info-box-keywords-head {
+                            font-family: poppins-semibold;
+                            font-size: $fs24;
+                            color: $bg-col-main-but;
+                        }
+
+                        .products-info-box-keywords-body {
+                            display: flex;
+                            flex-wrap: wrap;
+                            margin-top: 8px;
+
+                            .main-tag:not(:last-child) {
+                                margin-right: 8px;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .n-details-box-right {
+                width: calc(100% / 12) * 5;
+                padding: 0 16px;
+                position: relative;
+                .n-details-sticky {
+                    position: sticky;
+                    top: 110px;
+                    border: 1px solid $bd-main-color;
+                    border-radius: 16px;
+                    padding: 33px;
+
+                    .n-details-sticky-price {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: flex-start;
+                        .n-details-sticky-review {
+                            display: flex;
+                            align-items: center;
+
+                            .n-details-sticky-review-reyting {
+                                font-family: poppins-semibold;
+                                font-style: $fs16;
+                                color: $col-nav;
+                                margin-left: 2px;
+                            }
+
+                            .n-details-sticky-review-reyting::after {
+                                content: ".";
+                                margin: 0 5px;
+                                color: $col-nav;
+                                position: relative;
+                                font-style: $fs16;
+                                bottom: 5px;
+                            }
+
+                            a {
+                                font-family: poppins-medium;
+                                font-style: $fs16;
+                                color: $col-nav;
+                                line-height: 18px;
+                                border-bottom: 1px solid $col-nav;
+                            }
+                        }
+                        .n-details-sticky-price-main {
+                            text-align: right;
+                            .n-details-sticky-price-main-now {
+                                font-family: poppins-semibold;
+                                font-size: $fs24;
+                                color: $bg-col-main-but;
+                            }
+                            .n-details-sticky-price-main-discount {
+                                font-family: poppins-medium;
+                                font-size: $fs14;
+                                color: $col-nav;
+                                text-decoration: line-through;
+                            }
+                        }
+                    }
+
+                    .n-details-sticky-sizes {
+                        margin-top: 32px;
+                        .n-details-sticky-sizes-name {
+                            font-family: poppins-semibold;
+                            font-size: $fs16;
+                            color: $bg-col-main-but;
+                        }
+                        .n-details-sticky-sizes-list {
+                            padding: 0;
+                            margin-top: 12px;
+                            display: flex;
+                            flex-wrap: wrap;
+
+                            li {
+                                label:hover {
+                                    cursor: pointer;
+                                }
+                            }
+
+                            li:not(:last-child) {
+                                margin-right: 12px;
+                            }
+
+                            .checkbox {
+                                display: flex;
+                                align-items: center;
+
+                                input {
+                                    display: none;
+                                }
+
+                                .size-checkbox:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 1px solid $bg-col-basket-count;
+                                        @include transition;
+                                        //   .checkbox-name {
+                                        //     opacity: 1;
+                                        //     -webkit-transform: translate(-50%, -50%) scale(1);
+                                        //     -ms-transform: translate(-50%, -50%) scale(1);
+                                        //     transform: translate(-50%, -50%) scale(1);
+                                        //   }
+                                    }
+
+                                    .checkbox__mark_deactive {
+                                        background-color: transparent;
+                                        color: $bd-main-checkbox-color !important;
+                                        border: 1px solid red !important;
+                                        @include transition;
+
+                                        pointer-events: none;
+                                    }
+                                }
+
+                                .checkbox__mark {
+                                    display: inline-flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    text-transform: uppercase;
+                                    position: relative;
+                                    width: 72px;
+                                    height: 44px;
+                                    padding: 10px 0;
+                                    border: 1px solid $bd-main-checkbox-color;
+                                    border-radius: 12px;
+
+                                    font-family: poppins-semibold;
+                                    font-size: $fs16;
+                                    color: $col-nav;
+
+                                    // -webkit-transform: translate(-50%, -50%) scale(0.5);
+                                    // -ms-transform: translate(-50%, -50%) scale(0.5);
+                                    // transform: translate(-50%, -50%) scale(0.5);
+
+                                    // -webkit-transition: all ease 0.4s;
+                                    // -o-transition: all ease 0.4s;
+                                    // transition: all ease 0.4s;
+                                }
+
+                                .checkbox__mark_deactive {
+                                    color: $bd-main-checkbox-color;
+                                    pointer-events: none;
+                                }
+                            }
+                        }
+                    }
+
+                    .n-details-sticky-colors {
+                        margin-top: 24px;
+                        .n-details-sticky-colors-name {
+                            font-family: poppins-semibold;
+                            font-size: $fs16;
+                            color: $bg-col-main-but;
+                        }
+
+                        .n-details-sticky-colors-list {
+                            padding: 0;
+                            margin-top: 12px;
+                            display: flex;
+                            flex-wrap: wrap;
+
+                            li:not(:last-child) {
+                                margin-right: 16px;
+                            }
+
+                            li {
+                                label:hover {
+                                    cursor: pointer;
+                                }
+                            }
+
+                            .checkbox {
+                                display: flex;
+                                align-items: center;
+
+                                input {
+                                    display: none;
+                                }
+
+                                .color-checkbox:checked ~ {
+                                    .checkbox__mark {
+                                        background-color: $bg-col-basket-count;
+                                        color: white;
+                                        border: 2px solid rgba(0, 0, 0, 1);
+                                        @include transition;
+                                        position: relative;
+                                        //   .checkbox-name {
+                                        //     opacity: 1;
+                                        //     -webkit-transform: translate(-50%, -50%) scale(1);
+                                        //     -ms-transform: translate(-50%, -50%) scale(1);
+                                        //     transform: translate(-50%, -50%) scale(1);
+                                        //   }
+
+                                        .checkbox__mark_pos {
+                                            position: absolute;
+                                            top: 50%;
+                                            left: 50%;
+                                            transform: translate(-50%, -50%);
+                                            display: flex;
+                                            width: 25px;
+                                            height: 25px;
+                                            border-radius: 50%;
+                                            border: 2px solid white;
+                                            background-color: transparent;
+                                        }
+                                    }
+                                }
+
+                                .checkbox__mark {
+                                    display: inline-flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    text-transform: uppercase;
+                                    position: relative;
+                                    min-width: 28px;
+                                    height: 28px;
+                                    border-radius: 50%;
+                                    border: 2px solid transparent;
+                                    background-color: transparent;
+                                    font-family: poppins-medium;
+                                    font-size: $fs14;
+                                    color: $col-nav;
+
+                                    // -webkit-transform: translate(-50%, -50%) scale(0.5);
+                                    // -ms-transform: translate(-50%, -50%) scale(0.5);
+                                    // transform: translate(-50%, -50%) scale(0.5);
+
+                                    // -webkit-transition: all ease 0.4s;
+                                    // -o-transition: all ease 0.4s;
+                                    // transition: all ease 0.4s;
+                                }
+
+                                .checkbox__mark_deactive {
+                                    color: $bd-main-checkbox-color;
+                                    border: 1px solid $bd-main-checkbox-color;
+                                    pointer-events: none;
+                                }
+                            }
+                        }
+                    }
+
+                    .n-details-sticky-quantity {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-top: 32px;
+
+                        .n-details-sticky-quantity-right {
+                            .product-addcart-button {
+                                @extend %main-button-design;
+                                padding: 14px 32px;
+                                text-decoration: none;
+                                @include transition;
+                                svg {
+                                    margin-right: 6px;
+                                    @include transition;
+                                    path {
+                                        @include transition;
+                                    }
+                                }
+                            }
+
+                            .product-addcart-button:hover {
+                                svg {
+                                    path {
+                                        fill: $bg-col-main-but;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .n-details-sticky-total-price {
+                        margin-top: 32px;
+                        .n-details-sticky-total-price-head {
+                            display: flex;
+                            justify-content: space-between;
+                            font-family: poppins-regular;
+                            font-size: $fs16;
+                            color: $col-nav;
+                        }
+
+                        .n-details-sticky-total-price-head:not(:first-child) {
+                            margin-top: 16px;
+                        }
+                        .n-details-sticky-total-price-bottom {
+                            margin-top: 16px;
+                            padding-top: 16px;
+                            border-top: 1px solid $bd-main-color;
+                            display: flex;
+                            justify-content: space-between;
+                            font-family: poppins-semibold;
+                            font-size: $fs16;
+                            color: $bg-col-main-but;
+                            //   .n-details-sticky-total-price-bottom-name {
+                            //   }
+                            //   .n-details-sticky-total-price-bottom-price {
+                            //   }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 1199.9px) {
+    #n-details {
+        .n-details {
+            .n-details-box {
+                margin: 0;
+                .n-details-box-left {
+                    width: 100%;
+                    padding: 0 12px;
+
+                    .n-details-mobile-product-info {
+                        display: block;
+                    }
+
+                    .products-info-box {
+                        .products-info-box-description {
+                            .products-info-box-description-head {
+                                font-size: $fs30;
+                            }
+                            .products-info-box-description-head1 {
+                                display: none;
+                            }
+                            .products-info-box-description-head2 {
+                                display: block;
+                            }
+                        }
+                    }
+                }
+
+                .n-details-box-right {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 919.9px) {
+    #n-details {
+        .n-details {
+            .n-details-box {
+                .n-details-box-left {
+                    width: 100%;
+                    padding: 0 12px;
+
+                    .products-box {
+                        flex-wrap: wrap;
+                        .products-box-left {
+                            width: 100%;
+                            order: 2;
+                            margin-top: 16px;
+                            .products-carousel {
+                                margin: 0 -10px;
+                                height: auto;
+                                .products-carousel-item {
+                                    padding: 0 10px;
+                                }
+                            }
+                        }
+
+                        .products-box-right {
+                            width: 100%;
+                            order: 1;
+                        }
+                    }
+
+                    .n-details-mobile-product-info {
+                        .n-details-mobile-product-info-sizes {
+                            .n-details-mobile-product-info-list {
+                                display: flex;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 767.9px) {
+    #n-details {
+        .n-details {
+            .n-details-box {
+                .n-details-box-left {
+                    .n-details-mobile-product-info {
+                        margin-top: 40px;
+                        .n-details-mobile-product-info-name {
+                            font-size: $fs24;
+                        }
+
+                        .n-details-mobile-product-info-price {
+                            margin-top: 8px;
+                            .n-details-mobile-product-info-price-now {
+                                font-size: $fs20;
+                            }
+                            .n-details-mobile-product-info-price-discount {
+                                font-size: $fs12;
+                            }
+                        }
+
+                        .n-details-mobile-product-info-reyting {
+                            .n-details-sticky-review-reyting {
+                                font-style: $fs12;
+                            }
+                        }
+
+                        .n-details-mobile-product-info-sizes {
+                            margin-top: 32px;
+                            .n-details-mobile-product-info-sizes-name {
+                                font-size: $fs14;
+                            }
+                            .n-details-mobile-product-info-list {
+                                // display: flex;
+                                padding-left: 0;
+                                margin-top: 6px;
+                                li {
+                                    margin-top: 8px;
+                                }
+                                .checkbox {
+                                    .checkbox__mark {
+                                        width: 68px;
+                                        height: 36px;
+                                        font-size: $fs12;
+                                        align-items: center;
+                                    }
+                                }
+                            }
+                        }
+
+                        .n-details-mobile-product-info-quantity {
+                            .product-count {
+                                padding: 6px 12px;
+                            }
+                            .n-details-sticky-quantity-right {
+                                .product-addcart-button-mob {
+                                    padding: 10px 24px;
+                                    font-size: $fs14;
+                                }
+                            }
+                        }
+                    }
+
+                    .products-info-box {
+                        margin-top: 40px;
+                        padding-top: 0;
+                        border-top: 0;
+                        .products-info-box-description {
+                            .products-info-box-description-head {
+                                font-size: $fs20;
+                            }
+                            .products-info-box-description-content {
+                                font-size: $fs14;
+                            }
+                        }
+
+                        .products-info-box-fabric {
+                            margin-top: 40px;
+                            .products-info-box-fabric-head {
+                                font-size: $fs20;
+                            }
+                            .products-info-box-fabric-content {
+                                font-size: $fs14;
+                            }
+                        }
+
+                        .products-info-box-sales {
+                            margin-top: 40px;
+                            .products-info-box-sales-head {
+                                font-size: $fs20;
+                            }
+                            .products-info-box-sales-content {
+                                font-size: $fs14;
+                            }
+                        }
+
+                        .products-info-box-keywords {
+                            margin-top: 40px;
+                            .products-info-box-keywords-head {
+                                font-size: $fs20;
+                            }
+
+                            .products-info-box-keywords-body {
+                                margin-top: 0;
+
+                                .main-tag {
+                                    margin-top: 8px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 575.9px) {
+    #n-details {
+        .n-details {
+            .n-details-box {
+                .n-details-box-left {
+                    .products-box {
+                        .products-box-left {
+                            .products-carousel {
+                                .products-carousel-item {
+                                    padding: 0 10px;
+                                    height: 80px;
+                                }
+                            }
+                        }
+
+                        .products-box-right {
+                            height: 330px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@import "_media";

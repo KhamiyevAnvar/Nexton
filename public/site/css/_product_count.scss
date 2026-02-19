@@ -1,0 +1,50 @@
+.product-count {
+  display: inline-flex;
+  border-radius: 50px;
+  background-color: $bg-col-search;
+  padding: 8px 12px;
+
+  input {
+    border: none;
+    outline: none;
+    background: none;
+    width: 25px;
+    margin: 0 5px;
+    text-align: center;
+    font-family: poppins-semibold;
+    font-size: $fs16;
+    color: $col-nav;
+  }
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .product-count-minus {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid $bd-main-color;
+    background-color: white;
+  }
+
+  .product-count-plus {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 1px solid $bd-main-color;
+    background-color: white;
+  }
+
+  .product-count-minus,
+  .product-count-plus:hover {
+    cursor: pointer;
+  }
+}

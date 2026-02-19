@@ -1,0 +1,66 @@
+.n-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.n-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -12px;
+}
+
+.n-col-1 {
+  width: 100%;
+  padding: 0 12px;
+}
+
+.n-col-3 {
+  width: calc(100% / 4);
+  padding: 0 12px;
+}
+
+.n-col-sm-3 {
+  width: calc(100% / 4);
+  padding: 0 12px;
+}
+
+.n-col-4 {
+  width: calc(100% / 3);
+  padding: 0 12px;
+}
+
+// .n-col-sm-4 {
+//   width: calc(100% / 12) * 4;
+//   padding: 0 12px;
+// }
+
+.n-col-6 {
+  width: calc(100% / 2);
+  padding: 0 12px;
+}
+
+.n-col-md-6 {
+  width: calc(100% / 2);
+  padding: 0 12px;
+}
+
+.n-col-sm-6 {
+  width: calc(100% / 2);
+  padding: 0 12px;
+}
+
+// .n-col-sm-8 {
+//   width: calc(100% / 12) * 8;
+//   padding: 0 12px;
+// }
+
+.n-col-sm-9 {
+  width: calc(100% / 12) * 9;
+  padding: 0 12px;
+}
+
+.n-col-12 {
+  width: 100%;
+  padding: 0 12px;
+}

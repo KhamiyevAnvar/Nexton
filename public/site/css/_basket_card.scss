@@ -1,0 +1,108 @@
+.n-main-basket-card {
+    display: flex;
+    width: 100%;
+    .n-main-basket-card-img {
+        width: 96px;
+        height: 108px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-right: 10px;
+        color: black;
+        border-color: black;
+        background-color: #f8f8f8;
+        a {
+            color: black;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .n-main-basket-card-right {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: calc(100% - 106px);
+        position: relative;
+        .n-main-basket-card-right-info {
+            .n-main-basket-card-right-info-name {
+                font-family: poppins-semibold;
+                font-size: $fs16;
+                color: $bg-col-main-but;
+                a {
+                    color: black;
+                }
+            }
+            .n-main-basket-card-right-info-size {
+                display: flex;
+                align-items: center;
+                margin-top: 2px;
+
+                .n-main-basket-card-right-info-sizename {
+                    font-family: poppins-regular;
+                    font-size: $fs14;
+                    color: $col-nav;
+                    margin-left: 4px;
+                }
+            }
+        }
+        .n-main-basket-card-right-info-price {
+            .n-main-basket-card-right-info-price-now {
+                font-family: poppins-semibold;
+                font-size: 16px;
+                color: #111827;
+                text-align: right;
+            }
+            .n-main-basket-card-right-info-price-discount {
+                font-family: poppins-regular;
+                font-size: 14px;
+                color: #4b5563;
+                text-decoration: line-through;
+                text-align: right;
+            }
+        }
+        .n-basket-list-item-delete {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            border: 1px solid red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            @include transition;
+            svg {
+                width: 65%;
+                height: 65%;
+                fill: red;
+                @include transition;
+            }
+        }
+
+        .n-basket-list-item-delete:hover {
+            background-color: red;
+            svg {
+                fill: white;
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 767.9px) {
+    .n-main-basket-card {
+        .n-main-basket-card-right {
+            display: block;
+
+            .n-main-basket-card-right-info-price {
+                display: none;
+            }
+        }
+    }
+}
